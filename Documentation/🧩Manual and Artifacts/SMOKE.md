@@ -12,4 +12,4 @@ Is `VISUALIZER.Examiner` deployed? Written by `.apk.scripts/smoke.py` from the m
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/VISUALIZER/VISUALIZER.Examiner`
 
-<!-- smoke:sig cd55225f6c71 since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig 541427b9fcf2 since 2026-10-30 12:51 EDT -->
