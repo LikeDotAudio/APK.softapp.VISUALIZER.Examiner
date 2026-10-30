@@ -7,7 +7,7 @@
   "stage": "10",
   "kind": "visualizer",
   "class": "execution",
-  "app": "APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/examiner",
+  "route": "#/scanalyzer-examiner",
   "description": "EXECUTION: DEVICE UNDER TEST \u2014 Detailed single sample inspector with waveform, FFT spectrum, LUFS meters, ADSR overlay, and transport control.",
   "topic": "APK.audio/Gui/Display/Scanalyzer_Examiner",
   "autostart": false
