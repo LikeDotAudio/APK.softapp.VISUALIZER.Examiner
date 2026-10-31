@@ -1,34 +1,10 @@
-# VISUALIZER.Examiner architecture
+# Architecture — VISUALIZER.Examiner
 
-## Using it
-
-Open the Scanalyzer "Examiner Visualizer" screen from the OS desktop window **Scanalyzer Examiner**, or browse to
-
-```
-APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/examiner
-```
-
-on a host serving the built Scanalyzer. Without `?solo=1` the full app opens on the same tab, with
-its own header and tab strip.
-
-## Files
-
-| File | Role |
+| Piece | Where |
 |---|---|
-| `display.json` | The manifest: `id` `Scanalyzer_Examiner`, `group` Scanalyzer, `subGroup` 3 · Inspect, `stage` 10, `kind` `visualizer`, `route` `#/scanalyzer-examiner` (the OS window it points at), `topic` `APK.audio/Gui/Display/Scanalyzer_Examiner` |
-| `README.md` | Front door |
+| The window | `PODS/POD.THIN/OS/Scanalyzer Examiner/display.json` — id `Scanalyzer_Examiner`, topic `APK.audio/Gui/Display/Scanalyzer_Examiner` |
+| What it opens | the page `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/examiner` |
+| This folder's tile | generated: that display's `"launcher": "APK:Softapps/VISUALIZER/VISUALIZER.Examiner"`, read by `launcher_mirrors()` and used by `walk_project()` as the manifest of a folder with no `display.json` of its own (`PODS/POD.THIN/WEB.OsApi/SRC/server.py`) |
+| Snapshot | `PODS/POD.THIN/OS/system/project-apps.json`, written by `PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/build_os_manifests.py` |
 
-The Scanalyzer's hub folder `SCANALYZER.Like.audio/08_VISUALIZERS/` links back to this folder with a
-symlink.
-
-## How the screen is reached
-
-```
-OS desktop window "Scanalyzer Examiner"
-  └─ iframe APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html
-        ?solo=1        → soloWindow.ts: hide header/tabs, hand-offs go to the shell
-        #/examiner      → App.tsx tabFromHash() → ExaminerTab/ExaminerTab.tsx
-Launcher (project-apps.json) → this folder, a pointer (`route` `#/scanalyzer-examiner`) → OS.launchApp opens the window above
-```
-
-The screen's code, data and tests live in `PODS/POD.THIN/Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front`; see that repository's own wiki.
+The match is on the portal path as a suffix of the walked path, so the same `launcher` finds this folder in a checkout (`PODS/POD.THIN/Softapps/VISUALIZER/VISUALIZER.Examiner`) and in the image (`Softapps/VISUALIZER/VISUALIZER.Examiner`).

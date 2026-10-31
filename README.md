@@ -1,83 +1,21 @@
-# Examiner Visualizer (`VISUALIZER.Examiner`)
+# 🔍 Examiner (`VISUALIZER.Examiner`)
 
-> **Type**: manifest-only softapp folder — a `display.json` and this README, no source
-> **Opens**: the OS window `Scanalyzer Examiner` (`route` `#/scanalyzer-examiner`), which frames `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/examiner`
-> **Screen**: the **Examiner** tab (`#/examiner`) of [`SCANALYZER.Like.audio`](../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front)
+> **Type**: Softapp launcher place — this README and its wiki, no manifest and no code.
+> **The window**: OS display `Scanalyzer_Examiner` — [`PODS/POD.THIN/OS/Scanalyzer Examiner/display.json`](../../../OS/Scanalyzer%20Examiner/display.json)
 
----
+The Launch Pad shows a **Examiner** tile in this folder. The tile is **generated from the OS display**, not described here: `PODS/POD.THIN/OS/Scanalyzer Examiner/display.json` says `"launcher": "APK:Softapps/VISUALIZER/VISUALIZER.Examiner"`, and the walker (`launcher_mirrors()` / `walk_project()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py`) takes that display's name, icon, description, group and stage as this folder's manifest, with `"route": "#/scanalyzer-examiner"`. Opening the tile opens the OS window (`OS/Window Manager/launch-app`), which frames the page `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/examiner`.
 
-## 📌 What this folder is
+Until 2026-10-30 this folder carried its own `display.json`, a copy of the OS display with the same id and topic; the two drifted, so the copy went (LOOSE-softapps-12-softapp-folders). It and the README that described it are at commit `b14551c`.
 
-This repository holds no executable code. It names one screen of the
-Scanalyzer web app and files it in the softapp tree under `Softapps/VISUALIZER/`.
-The Scanalyzer's hub folder `SCANALYZER.Like.audio/08_VISUALIZERS/` links back
-here with a symlink.
+## Change it
 
-### The screen it names
-The single-sample inspector. Its drawing lives in `src/components/examiner/`: waveform (`drawWaveform.ts`), spectrum (`drawSpectrum.ts`, `computeSpectrum` in `audioAnalysis.ts`), envelope and transient layers (`layers/`), the radial waveform with its meters (`RadialWaveform.tsx`, `EyeMeters.tsx`), the per-slice table (`SliceTable.tsx`) and the property bars (`PropertyBars.tsx`). WAV is decoded in TypeScript (`decodeWav.ts`) with a WebAssembly fallback (`wasmDecode.ts`).
+Edit `PODS/POD.THIN/OS/Scanalyzer Examiner/display.json` — the one source — then regenerate the Launch Pad snapshot (`python3 PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/build_os_manifests.py`). Moving this folder means changing that display's `launcher`.
 
-Implementation: `../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/components/ExaminerTab/ExaminerTab.tsx`, chosen by `tabFromHash()` in
-`../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/App.tsx`.
-
-`?solo=1` is the Scanalyzer's one-screen mode (`../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/soloWindow.ts`): the
-app hides its own header and tab strip, because the window it sits in already
-has a title, and asks the shell to open the other screen ("Examine this")
-instead of switching tabs.
-
-### Who reads this `display.json`
-- **The application menu.** `walk_project()` / `place_app()` in
-  `PODS/POD.THIN/WEB.OsApi/SRC/server.py` walk the repo into
-  `OS/system/project-apps.json`. They read `name`, `icon`, `description`,
-  `stage`, `role`, `feeds`, `subGroup` and `group`, and look for `entry`/`tech`.
-  The folder has no entry marker; its manifest is a pointer, `route` `#/scanalyzer-examiner`
-  (PLAN-3415.01), so it is listed at pipeline stage `10` and
-  `OS.launchApp` (`PODS/POD.THIN/OS/Window Manager/launch-app/launch-app.js`)
-  opens the OS window `PODS/POD.THIN/OS/Scanalyzer Examiner/` instead of the folder.
-- **The OS desktop.** The window the APK.audio OS shell opens is not this folder's: it is `PODS/POD.THIN/OS/Scanalyzer Examiner/display.json` (id `Scanalyzer_Examiner`, `kind: "web"`), which frames the same URL. `list_displays()` in `WEB.OsApi/SRC/server.py` walks the OS tree only, so that file — not this one — puts the window on the desktop and gives it its `topic`.
-
----
-
-## ⚙️ Manifest Metadata
-
-- **id**: `Scanalyzer_Examiner` · **group**: Scanalyzer · **subGroup**: 3 · Inspect · **stage**: 10 · **kind**: `visualizer` · **class**: `execution`
-- **Description**: EXECUTION: DEVICE UNDER TEST — Detailed single sample inspector with waveform, FFT spectrum, LUFS meters, ADSR overlay, and transport control.
-- **Arrays In**: `selected_sample_record`, `audio_pcm_waveform`
-- **Data Out**: `starred_status`, `lufs_meter_reads`
-- **Data Channels**: `APK.audio/Gui/Display/Scanalyzer_Examiner`, `apkos/scanalyzer/handoff`
-- **Topic**: `APK.audio/Gui/Display/Scanalyzer_Examiner`
-
-### Where the manifest says more than the code
-- `arraysIn`, `dataOut` and `dataChannels` are read by nothing in the tree (no code under `PODS/` reads those keys); they are descriptive only. `apkos/scanalyzer/handoff` is not an MQTT topic: the Scanalyzer's hand-off to the shell is a `postMessage` of `{ apkos: 'scanalyzer', … }` (`Web_Front/src/soloWindow.ts`), answered by `PODS/POD.THIN/OS/Scanalyzer/hand-off/scanalyzer-hand-off.js`.
-
----
-
-## 🏛 Philosophy
-
-- **One build, many windows.** The screen is written once, in the Scanalyzer;
-  this folder (and its OS display, where one exists) only point at it with a deep link
-  (`?solo=1#/examiner`). Nothing is copied — see `../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/App.tsx`
-  (`TAB_IDS`, `tabFromHash`).
-- **The shell owns navigation.** In solo mode the app drops its own tab strip
-  and pushes "open that screen" sideways to the shell rather than inward
-  (`../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/soloWindow.ts`). An unanswered push leaves the page working: the
-  standalone tab strip is still there without `?solo=1`.
-- **Soft front, no hardware.** The screen reads analysis records and plays
-  audio through the app footer's shared `<audio>` element; it writes to no
-  device and to no bus topic.
-- **The folder's own word.** `place_app()` prefers what this `display.json`
-  says (`name`, `icon`, `stage`) over the central placement map, so the folder
-  files itself.
-
----
-
-## 📚 Wiki
-The depth lives in the wiki: [Documentation/README.md](Documentation/README.md) — principles, architecture, delivery.
-
-## 🛣 Plans
-
-None in this repository. Plans live in
-`Documentation/🛣Roadmap/roadmap.htm` at the APK.audio root.
+**Remote repository**: `https://github.com/LikeDotAudio/APK.softapp.VISUALIZER.Examiner.git` — a submodule of the monorepo.
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
+
+## 📚 Wiki
+Principles, architecture and delivery: [Documentation/README.md](Documentation/README.md).
