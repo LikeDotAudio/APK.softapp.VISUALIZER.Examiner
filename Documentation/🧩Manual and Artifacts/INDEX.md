@@ -7,6 +7,6 @@ How to use it and how it is built.
 <!-- wiki:index -->
 | Page | What |
 |---|---|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | VISUALIZER.Examiner architecture |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — VISUALIZER.Examiner |
 | [SMOKE.md](SMOKE.md) | Smoke test — VISUALIZER.Examiner |
 <!-- /wiki:index -->

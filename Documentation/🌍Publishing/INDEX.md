@@ -7,5 +7,5 @@ How it is built, shipped, and where it lands — its delivery.
 <!-- wiki:index -->
 | Page | What |
 |---|---|
-| [DELIVERY.md](DELIVERY.md) | VISUALIZER.Examiner delivery |
+| [DELIVERY.md](DELIVERY.md) | Delivery — VISUALIZER.Examiner |
 <!-- /wiki:index -->
