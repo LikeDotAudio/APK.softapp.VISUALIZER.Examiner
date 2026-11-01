@@ -14,3 +14,6 @@ Nothing is built here. The tile reaches people in two ways, both from the OS dis
 - **Kept by design: the folder path is the launcher contract** — the OS display's `launcher` names this folder by path, so moving it is a two-repo change; that is the house launcher convention (LOOSE-softapps-12-softapp-folders), written down in PRINCIPLES.
 - **Kept by design: a git repository for a launcher place** — the audit's optional idea (let the walker create the place from `launcher` alone and archive this repo) is not taken: nested repos stay submodules for modularity, and archiving a repository is an owner action. Written down in PRINCIPLES.
 - **PR-04 / CC-06 Generated lane indexes current** (from the SDK/contracts audit) — the lane `INDEX.md` files and `Documentation/README.md` lane counts in HEAD were stale (e.g. Philosophy row title vs the page's H1, Audits/Roadmap counts 0 after the audit pages landed); regenerated with `python3 .apk.scripts/wiki.py <path>` and committed. Verified: `wiki.py --check` on all seven VISUALIZER repos — 0 with problems.
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
