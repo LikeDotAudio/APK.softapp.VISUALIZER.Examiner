@@ -4,12 +4,13 @@ Is `VISUALIZER.Examiner` deployed? Written by `.apk.scripts/smoke.py` from the m
 
 ← [Wiki home](../README.md)
 
-**✅ PASS** — 1/1 checks, since 2026-10-30 12:51 EDT
+**✅ PASS** — 2/2 checks, since 2026-11-12 00:15 EST
 
 | Check | Target | Result | Detail |
 |---|---|---|---|
 | pushed | [APK.softapp.VISUALIZER.Examiner](https://github.com/LikeDotAudio/APK.softapp.VISUALIZER.Examiner.git) | ✅ | HEAD is on origin |
+| app | `OS/Scanalyzer Examiner` → `PODS/POD.THIN/Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html` | ✅ | present |
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/VISUALIZER/VISUALIZER.Examiner`
 
-<!-- smoke:sig 541427b9fcf2 since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig edd347bc6704 since 2026-11-12 00:15 EST -->
