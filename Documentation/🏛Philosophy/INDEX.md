@@ -7,5 +7,6 @@ The principles this code keeps, each pointed at the code that keeps it.
 <!-- wiki:index -->
 | Page | What |
 |---|---|
-| [PRINCIPLES.md](PRINCIPLES.md) | Principles — VISUALIZER.Examiner |
+| [CHARACTER.md](CHARACTER.md) | VISUALIZER.Examiner character |
+| [PRINCIPLES.md](PRINCIPLES.md) | Principles, VISUALIZER.Examiner |
 <!-- /wiki:index -->

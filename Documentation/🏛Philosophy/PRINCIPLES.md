@@ -1,7 +1,6 @@
-# Principles — VISUALIZER.Examiner
+# Principles, VISUALIZER.Examiner
 
-1. **One source per window.** The OS display `PODS/POD.THIN/OS/Scanalyzer Examiner/display.json` is the only description of `Scanalyzer_Examiner`; this folder holds no copy of it (LOOSE-softapps-12-softapp-folders). A copy with the same id and topic drifted from the original twice over (names, stages, descriptions), so it was removed rather than kept in step.
-2. **The tile stays where people look.** The folder is kept, and the OS display names it with `"launcher"`, so the Softapps tree still has the tile — `launcher_mirrors()` in `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`.
-3. **A pointer points by route.** The generated tile carries `"route": "#/scanalyzer-examiner"`, the address-bar spelling of the display id (`OS/core/route/route.js`, `OS.routeSlug`), and the Launch Pad opens that window rather than a page of its own (`OS/Window Manager/launch-app/launch-app.js`).
-4. **The folder's path is the contract, by design.** The OS display names this folder by its portal path, so renaming or moving it means editing that display too. That is the launcher convention, not a defect: the tile lives where people look in the Softapps tree, and the OS display stays the one source.
-5. **A repository, even for a place with no code.** Nested repos stay submodules (house rule, for modularity), so this launcher place keeps its own repository rather than being synthesised by the walker from `launcher` alone and archived.
+1. **One source per window.** `PODS/POD.THIN/OS/Scanalyzer Examiner/display.json` is the only description of `Scanalyzer_Examiner`; this folder holds no copy. A copy with the same id and topic drifted, so it was removed.
+2. **The tile stays where people look.** The folder is kept and the display names it with `"launcher"` (`launcher_mirrors()`, `WEB.OsApi/SRC/osapi/apps.py:235`).
+3. **A pointer points by route.** The generated tile carries `"route": "#/scanalyzer-examiner"`, and the Launch Pad opens that window.
+4. **The view is a viewer, the meaning is the host.** The drawing is VISUALIZER.Like.audio `analyzer.html`; SCANALYZER decides what each sample means (`components/ExaminerTab/ExaminerTab.tsx:947`).
